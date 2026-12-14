@@ -1,323 +1,289 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr-CA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pxl Base | Terminal Interactif de Pierre-Alexandre Lévesque Dumais</title>
-    <meta name="description" content="Terminal interactif de Pierre-Alexandre Lévesque Dumais (Pxl Base). Tapez 'aide' pour découvrir mes services de consultation, développement et support technique. Contact: hello@pxlbase.com | +1 (819) 979-1338.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --color-background: #010101;
-            --color-terminal-bg: rgba(12, 12, 12, 0.75);
-            --color-header-bg: #1F1F1F;
-            --color-border: #333333;
-            --color-primary-accent: #3895ff;
-            --color-success: #16C60C;
-            --color-error: #E81123;
-            --color-text-light: #F2F2F2;
-            --color-text-dark: #CCCCCC;
-            --font-mono: 'Cascadia Code', 'Source Code Pro', monospace;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { height: 100%; width: 100%; overflow: hidden; }
-
-        body {
-            font-family: var(--font-mono);
-            background-color: var(--color-background);
-            color: var(--color-text-light);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-
-        /* AJOUTÉ : Style pour le canvas de l'arrière-plan */
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1; /* Placé derrière tout le reste */
-        }
-        
-        #terminal {
-            width: 100%; height: 100%;
-            max-width: 1000px; max-height: 85vh;
-            background-color: var(--color-terminal-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            box-shadow: 0 0 60px rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px) saturate(1.2);
-            -webkit-backdrop-filter: blur(10px) saturate(1.2);
-            z-index: 1;
-            display: flex; flex-direction: column;
-            overflow: hidden;
-        }
-
-        .terminal-header {
-            background-color: var(--color-header-bg);
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-shrink: 0;
-            color: var(--color-text-dark);
-        }
-        .header-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .terminal-body {
-            padding: 1rem 1.5rem;
-            font-size: 1rem;
-            color: var(--color-text-dark);
-            flex-grow: 1;
-            overflow-y: auto;
-            line-height: 1.7;
-        }
-        .terminal-body::-webkit-scrollbar { width: 8px; }
-        .terminal-body::-webkit-scrollbar-track { background: transparent; }
-        .terminal-body::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: 4px; }
-        .terminal-body::-webkit-scrollbar-thumb:hover { background-color: var(--color-primary-accent); }
-
-        .terminal-line { white-space: pre-wrap; word-break: break-word; }
-        .terminal-line a { color: var(--color-primary-accent); text-decoration: none; }
-        .terminal-line a:hover { text-decoration: underline; }
-
-        #terminal-input-line { display: flex; align-items: center; }
-        .terminal-prompt { color: var(--color-primary-accent); font-weight: 600; }
-        #terminal-input { background: transparent; border: none; color: var(--color-text-light); font-family: var(--font-mono); font-size: 1rem; flex-grow: 1; outline: none; padding-left: 0.5rem; }
-        
-        .command-link { color: var(--color-primary-accent); font-weight: 600; cursor: pointer; text-decoration: underline; }
-        .command-link:hover { background-color: var(--color-primary-accent); color: var(--color-background); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <title>Pxl Base — Terminal de Pierre-Alexandre Lévesque Dumais</title>
+  <meta name="description" content="Découvrez le profil et les services informatiques de Pierre-Alexandre Lévesque Dumais à La Tuque dans un terminal interactif.">
+  <link rel="canonical" href="https://terminal.pald.me/">
+  <link rel="icon" href="logo.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --mint: #65edc3;
+      --muted: #a7b1ca;
+      --border: #30364c;
+      --lilac: #c0a6ff;
+      --pad: clamp(18px, 4vw, 40px);
+      font: 16px/1.6 ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      color: #edf1ff;
+      background: radial-gradient(ellipse at 65% 36%, #29214788, transparent 63%), #090b14;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(#a1a9d824 1px, transparent 1px);
+      background-size: 22px 22px;
+      z-index: -1;
+    }
+    a { color: var(--mint); text-underline-offset: 4px }
+    a:hover { color: white }
+    button, input { font: inherit; color: inherit }
+    button { cursor: pointer }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px }
+    nav, footer, header, button, form, nav a, footer span, .controls {
+      display: flex;
+      align-items: center;
+    }
+    nav, footer {
+      width: min(1120px, 90%);
+      margin: auto;
+      gap: 26px;
+      padding: 24px 0;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    nav a { gap: 8px; color: inherit; text-decoration: none }
+    .brand {
+      margin-right: auto;
+      font: 750 1.32rem system-ui, sans-serif;
+      letter-spacing: -.04em;
+      color: white;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    main {
+      width: min(920px, 90%);
+      margin: 32px auto;
+      align-self: center;
+      border: 1px solid #363c55;
+      background: #101321;
+      border-radius: 18px;
+      box-shadow: 0 24px 90px #0007;
+      overflow: hidden;
+    }
+    header {
+      padding: 0 20px;
+      height: 52px;
+      justify-content: space-between;
+      background: #191d2e;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+    .dots { width: 11px; height: 11px; border-radius: 50%; background: #ff777e; box-shadow: 19px 0 #ffd275, 38px 0 var(--mint); margin-right: 38px }
+    header button { justify-content: center; background: none; border: none; width: 44px; height: 44px }
+    header button:hover { color: white }
+    .banner {
+      background: linear-gradient(90deg, #101321 26%, transparent 62%), url(boreal-v1.png) center / cover;
+      image-rendering: pixelated;
+      padding: 40px var(--pad);
+      min-height: 222px;
+      display: grid;
+      align-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    h1, p { margin: 0 }
+    h1 { font: 750 clamp(2.5rem, 6vw, 4rem)/1.15 system-ui, sans-serif; letter-spacing: -.065em }
+    h1 span, .prompt, strong { color: var(--mint) }
+    .name { margin-top: 12px; font-size: .97rem; color: #d9dff4 }
+    .kicker { color: var(--lilac); font-size: .78rem; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 6px }
+    .session { padding: 30px var(--pad) 34px }
+    .controls { gap: 12px; margin: 20px 0 26px; flex-wrap: wrap }
+    .controls button {
+      background: #1a2033;
+      border: 1px solid #353d56;
+      padding: 10px 18px;
+      border-radius: 9px;
+      gap: 10px;
+      font-size: .95rem;
+    }
+    .controls svg { color: var(--lilac) }
+    .controls button:hover { border-color: var(--mint); color: var(--mint) }
+    #log { overflow-wrap: anywhere }
+    .entry { padding: 18px 0; border-top: 1px solid var(--border) }
+    .entry p { margin-top: 7px; color: #c7d0e6 }
+    form {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      gap: .65rem;
+      font-size: 1rem;
+    }
+    .prompt { font-weight: bold }
+    .prompt span { color: var(--lilac) }
+    input { flex: 1; min-width: 0; background: transparent; border: none; padding: 8px 0; caret-color: var(--mint) }
+    input::placeholder { color: #929db9 }
+    input:focus { outline: none }
+    form:focus-within { border-color: #4b887d }
+    form button { background: #20383a; border: 1px solid #345857; color: var(--mint); border-radius: 8px; padding: 10px 13px }
+    form button:hover { background: #335451 }
+    footer { justify-content: space-between; font-size: .8rem }
+    footer span { gap: 8px }
+    @media (max-width: 760px) {
+      .banner {
+        background: linear-gradient(#101321 1%, transparent 32%) bottom / 100% 37vw no-repeat,
+          url(boreal-v1.png) right bottom / 166% auto no-repeat;
+        padding: 26px var(--pad) 39vw;
+      }
+      main { margin: 12px auto }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px }
+      .controls button { padding: 10px; justify-content: center }
+      .session { padding-block: 21px }
+      .name, .session { font-size: .9rem }
+      nav, footer { padding: 18px 0; gap: 14px }
+      .brand { font-size: 1.1rem }
+      nav a { gap: 5px }
+      nav svg, .user { display: none }
+      header { padding: 0 12px; font-size: .73rem }
+      footer { flex-wrap: wrap; font-size: .74rem }
+    }
+    @media (max-width: 370px) {
+      .controls button { padding-inline: 4px; gap: 5px }
+      nav { font-size: .8rem }
+    }
+  </style>
 </head>
 <body>
-    <canvas id="matrix-bg"></canvas>
-
-    <div id="terminal">
-        <div class="terminal-header">
-            <div class="header-title">Pierre-Alexandre Lévesque Dumais</div>
-        </div>
-        <div class="terminal-body" id="terminal-body">
-            </div>
+  <nav aria-label="Navigation principale">
+    <a class="brand" href="./"><img src="logo.svg" width="32" height="32" alt="">Pxl Base</a>
+    <a href="https://blog.pald.me/">Blogue <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <a href="https://github.com/Paldumais">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </nav>
+  <main>
+    <header>
+      <span class="dots" aria-hidden="true"></span>
+      <span>paldumais@pxlbase ~</span>
+      <button type="button" data-cmd="clear" title="Effacer les résultats" aria-label="Effacer les résultats">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+      </button>
+    </header>
+    <div class="banner">
+      <p class="kicker">Terminal interactif</p>
+      <h1>Pxl Base<span aria-hidden="true">_</span></h1>
+      <p class="name">Pierre-Alexandre Lévesque Dumais</p>
     </div>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const terminal = document.getElementById('terminal');
-            const terminalBody = document.getElementById('terminal-body');
-            const outputContainer = document.createElement('div');
-            terminalBody.appendChild(outputContainer);
+    <div class="session">
+      <p>Choisissez une commande ou tapez <strong>aide</strong> pour commencer.</p>
+      <div class="controls">
+        <button type="button" data-cmd="profil"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>profil</button>
+        <button type="button" data-cmd="services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>services</button>
+        <button type="button" data-cmd="contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>contact</button>
+        <button type="button" data-cmd="aide"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></svg>aide</button>
+      </div>
+      <div id="log" role="log" aria-label="Résultats des commandes" aria-relevant="additions"></div>
+      <form>
+        <label for="command" class="prompt"><span class="user">paldumais</span> ~ ❯</label>
+        <input id="command" aria-label="Commande" placeholder="Votre commande…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <button aria-label="Exécuter" title="Exécuter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v10H4m5-5-5 5 5 5"/></svg></button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/></svg>La Tuque, Québec</span>
+    <time aria-label="Heure locale"></time>
+  </footer>
 
-            let commandHistory = [];
-            let historyIndex = -1;
+  <template id="profil">
+    <p>Je suis Pierre-Alexandre Lévesque Dumais, technicien en soutien informatique à La Tuque. J’aime comprendre pourquoi un système tombe en panne et partager ce que j’apprends.</p>
+    <p>Sur <a href="https://blog.pald.me/">mon blogue</a>, je parle de Linux, de matériel et de mes expériences avec les logiciels libres.</p>
+  </template>
+  <template id="services">
+    <p><strong>Soutien technique</strong> — Diagnostic et dépannage de matériel et de logiciels.</p>
+    <p><strong>Développement</strong> — Création de sites Web, d’applications et d’intégrations sur mesure.</p>
+    <p><strong>Consultation</strong> — Audit, sécurité et architecture de systèmes.</p>
+  </template>
+  <template id="contact">
+    <p>Pour me joindre, appelez au <a href="tel:+18199791338">819 979-1338</a> ou retrouvez-moi sur <a href="https://www.linkedin.com/in/paldumais/">LinkedIn</a>.</p>
+  </template>
+  <template id="aide">
+    <p><strong>profil</strong> — Qui suis-je ?</p>
+    <p><strong>services</strong> — Comment puis-je vous aider ?</p>
+    <p><strong>contact</strong> — Comment me joindre ?</p>
+    <p><strong>clear</strong> ou <strong>cls</strong> — Effacer les résultats.</p>
+    <p>Utilisez ↑ et ↓ pour parcourir votre historique, puis Entrée pour exécuter une commande.</p>
+  </template>
+  <script>
+    const input = document.querySelector('#command');
+    const log = document.querySelector('#log');
+    const templates = new Map(Array.from(document.querySelectorAll('template'), t => [t.id, t]));
+    const recent = [];
+    let cursor = 0;
+    let draft = '';
 
-            if (terminal) {
-                terminal.addEventListener('click', (e) => {
-                    if (e.target.id !== 'terminal-input' && !e.target.classList.contains('command-link')) {
-                        const inputField = document.getElementById('terminal-input');
-                        if (inputField) inputField.focus();
-                    }
-                });
-            }
+    function run(value) {
+      const text = value.trim();
+      if (!text) return;
+      const cmd = text.toLowerCase();
+      if (recent[recent.length - 1] !== text) recent.push(text);
+      if (recent.length > 100) recent.shift();
+      cursor = recent.length;
+      draft = input.value = '';
 
-            function print(message) {
-                const p = document.createElement('div');
-                p.className = 'terminal-line';
-                p.innerHTML = message;
-                outputContainer.appendChild(p);
-                terminalBody.scrollTop = terminalBody.scrollHeight;
-            }
+      if (cmd === 'clear' || cmd === 'cls') {
+        log.replaceChildren();
+      } else {
+        const entry = document.createElement('div');
+        entry.className = 'entry';
+        const echo = document.createElement('strong');
+        echo.textContent = '❯ ' + text;
+        entry.append(echo);
+        const template = templates.get(['2', 'tel', 'telephone', 'téléphone'].includes(cmd) ? 'contact' : cmd);
+        if (template) {
+          entry.append(template.content.cloneNode(true));
+        } else {
+          const error = document.createElement('p');
+          error.textContent = 'Commande inconnue. Tapez « aide » pour afficher les commandes.';
+          entry.append(error);
+        }
+        log.append(entry);
+        if (log.childElementCount > 50) log.firstElementChild.remove();
+      }
+      input.form.scrollIntoView({block: 'nearest'});
+    }
 
-            function showPrompt() {
-                const promptLine = document.createElement('div');
-                promptLine.id = 'terminal-input-line';
-                promptLine.innerHTML = `<span class="terminal-prompt">❯</span><input type="text" id="terminal-input" autocomplete="off" spellcheck="false" />`;
-                outputContainer.appendChild(promptLine);
-                const inputField = document.getElementById('terminal-input');
-                
-                inputField.focus();
-                
-                inputField.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        handleCommand(e);
-                    } else if (e.key === 'ArrowUp') {
-                        if (historyIndex < commandHistory.length - 1) {
-                            historyIndex++;
-                            inputField.value = commandHistory[historyIndex];
-                        }
-                    } else if (e.key === 'ArrowDown') {
-                         if (historyIndex > 0) {
-                            historyIndex--;
-                            inputField.value = commandHistory[historyIndex];
-                        } else {
-                            historyIndex = -1;
-                            inputField.value = "";
-                        }
-                    }
-                });
-            }
-            
-            function handleCommand(event) {
-                const inputField = event.target;
-                const command = inputField.value.trim().toLowerCase();
-                inputField.parentElement.remove();
-                
-                print(`<span class="terminal-prompt">❯</span> ${command}`);
-                
-                if(command) {
-                    if (!commandHistory.includes(command)) {
-                        commandHistory.unshift(command);
-                    }
-                    historyIndex = -1;
-                }
-                
-                processCommand(command);
-                if (command !== 'clear' && command !== 'cls') {
-                    showPrompt();
-                }
-            }
-            
-            outputContainer.addEventListener('click', (event) => {
-                if (event.target.classList.contains('command-link')) {
-                    const command = event.target.dataset.command;
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) { currentInput.parentElement.remove(); }
-                    print(`<span class="terminal-prompt">❯</span> ${command}`);
-                    processCommand(command);
-                    showPrompt();
-                }
-            });
+    input.form.addEventListener('submit', event => {
+      event.preventDefault();
+      run(input.value);
+      input.focus();
+    });
+    document.querySelectorAll('[data-cmd]').forEach(button => {
+      button.addEventListener('click', () => run(button.dataset.cmd));
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      if (cursor === recent.length) draft = input.value;
+      cursor = Math.max(0, Math.min(recent.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+      input.value = recent[cursor] ?? draft;
+    });
 
-            function processCommand(command) {
-                switch(command) {
-                    case 'aide':
-                        print("Commandes disponibles :");
-                        print(`  <span class="command-link" data-command="profil">profil</span>     → Qui suis-je ?`);
-                        print(`  <span class="command-link" data-command="services">services</span>   → Découvrir ce que je propose.`);
-                        print(`  <span class="command-link" data-command="portfolio">portfolio</span>  → Voir un projet concret.`);
-                        print(`  <span class="command-link" data-command="contact">contact</span>    → Afficher les options pour me joindre.`);
-                        print(`  <span class="command-link" data-command="clear">clear</span>      → Effacer l'écran.`);
-                        break;
-                    case 'profil':
-                        const profileHTML = `
-                            <div style="line-height: 1.4;">
-                                <p style="text-align: center; color:var(--color-primary-accent); font-weight: bold; font-size: 1.2em; margin: 0 0 0.4em 0;">Pierre-Alexandre Lévesque Dumais</p>
-                                <p style="margin: 0.4em 0 0.2em 0;">Architecte de solutions numériques passionné, basé à <span style="font-weight: bold;">La Tuque, QC</span>.</p>
-                                <p style="margin: 0;">Ma mission : Transformer des idées complexes en technologies <span style="font-weight: bold;">robustes</span>, <span style="font-weight: bold;">performantes</span> et <span style="font-weight: bold;">intuitives</span>.</p>
-                            </div>
-                        `;
-                        print(profileHTML);
-                        break;
-                    case 'services':
-                        print("<span style='color:var(--color-primary-accent)'>## Catalogue de services ##</span>");
-                        print("<span style='color:var(--color-text-light)'>1. Consultation Stratégique :</span> Audit, architecture de solutions, sécurité.");
-                        print("<span style='color:var(--color-text-light)'>2. Développement sur Mesure :</span> Sites web, applications, intégration de systèmes.");
-                        print("<span style='color:var(--color-text-light)'>3. Support Technique :</span> Diagnostic et résolution de pannes matérielles et logicielles.");
-                        break;
-                    case 'portfolio':
-                          print("<span style='color:var(--color-primary-accent)'>## Projet : InnovLaTuque.ca ##</span>");
-                          print("Plateforme web pour la promotion de l'innovation locale à La Tuque.");
-                          print("Lien : <a href='https://innovlatuque.ca' target='_blank'>https://innovlatuque.ca</a>");
-                        break;
-                    case 'contact':
-                        print("<span style='color:var(--color-primary-accent)'>## Options de contact ##</span>");
-                        print(`  <span class="command-link" data-command="courriel">1. Courriel</span>   → <a href='mailto:hello@pxlbase.com'>hello@pxlbase.com</a>`);
-                        print(`  <span class="command-link" data-command="tel">2. Téléphone</span>  → <a href='tel:+18199791338'>+1 (819) 979-1338</a>`);
-                        break;
-                    case '1': case 'courriel':
-                        print("Lancement du client de messagerie...");
-                        window.location.href = 'mailto:hello@pxlbase.com';
-                        break;
-                    case '2': case 'tel': case 'telephone':
-                        print("Lancement de l'application téléphonique...");
-                        window.location.href = 'tel:+18199791338';
-                        break;
-                    case 'clear': case 'cls':
-                        outputContainer.innerHTML = '';
-                        runIntro();
-                        break;
-                    default:
-                        if (command) { print(`<span style='color:var(--color-error)'>Erreur:</span> Le terme '${command}' n'est pas reconnu.`); }
-                }
-            }
-
-            function runIntro() {
-                const introLines = [
-                    { text: `Pxl Base [Version 11.2025.8.5]`, delay: 100 },
-                    { text: "(c) Pxl Base Corporation. Tous droits réservés.", delay: 200 },
-                    { text: " ", delay: 400 },
-                    { text: `Initialisation de la session... <span style='color:var(--color-success)'>OK</span>`, delay: 500 },
-                    { text: "Bienvenue sur le terminal de services Pxl Base.", delay: 200 },
-                    { text: " ", delay: 300 },
-                    { text: `Tapez '<span class="command-link" data-command="aide">aide</span>' pour voir la liste des commandes.`, delay: 100 }
-                ];
-                
-                let totalDelay = 0;
-                introLines.forEach(line => {
-                    totalDelay += line.delay;
-                    setTimeout(() => print(line.text), totalDelay);
-                });
-                setTimeout(showPrompt, totalDelay + 200);
-            }
-
-            // --- AJOUT : Logique pour l'arrière-plan "Matrix" ---
-            function runMatrixBackground() {
-                const canvas = document.getElementById('matrix-bg');
-                const ctx = canvas.getContext('2d');
-
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-
-                const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
-                const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-                const nums = '0123456789';
-                const alphabet = katakana + latin + nums;
-
-                const fontSize = 16;
-                const columns = canvas.width / fontSize;
-
-                const rainDrops = [];
-                for (let x = 0; x < columns; x++) {
-                    rainDrops[x] = 1;
-                }
-
-                const draw = () => {
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                    ctx.fillStyle = '#0F0'; // Couleur de la pluie (vert)
-                    ctx.font = fontSize + 'px monospace';
-
-                    for (let i = 0; i < rainDrops.length; i++) {
-                        const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-                        ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
-
-                        if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                            rainDrops[i] = 0;
-                        }
-                        rainDrops[i]++;
-                    }
-                };
-                
-                setInterval(draw, 30);
-
-                window.addEventListener('resize', () => {
-                    canvas.width = window.innerWidth;
-                    canvas.height = window.innerHeight;
-                });
-            }
-
-            runIntro();
-            runMatrixBackground(); // Lancement de l'animation
-        });
-    </script>
+    const clock = document.querySelector('time');
+    const localTime = new Intl.DateTimeFormat('fr-CA', {
+      timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    function updateTime() {
+      clock.textContent = localTime.format(new Date());
+    }
+    updateTime();
+    setInterval(updateTime, 10000);
+  </script>
 </body>
 </html>
